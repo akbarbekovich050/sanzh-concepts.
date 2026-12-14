@@ -47,8 +47,8 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
 /* шапка */
-header{padding:16px 0}.brand{white-space:nowrap}.badge{font-size:13px;font-weight:600;letter-spacing:.02em;padding:0 10px;min-height:28px;border:1px solid currentColor;border-radius:999px}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header{padding:16px 0}.brand{white-space:nowrap}.badge{white-space:nowrap;font-size:16px;font-weight:600;padding:0 12px;min-height:32px;border:1px solid currentColor;border-radius:999px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
 .brand{font-family:var(--serif);font-size:20px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
 .tel{font-weight:500;text-decoration:none;white-space:nowrap;min-height:48px;display:inline-flex;align-items:center}
 
@@ -72,7 +72,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 /* доска свободных окон */
 .board{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 16px}
-.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:16px}
+.board-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 8px;margin-bottom:16px}
 .board-head h2{margin:0;font-size:20px;font-family:var(--sans);font-weight:500}
 .day{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .day:first-of-type{border-top:0}
@@ -151,7 +151,7 @@ footer p+p{margin-top:8px}
 <header>
   <div class="wrap">
     <a class="brand" href="#" translate="no">Маникюр у Даны</a>
-    <span class="tel badge">Концепт студии</span>
+    <span class="tel badge" title="Концепт студии, компания вымышлена">Концепт</span>
   </div>
 </header>
 
@@ -168,14 +168,14 @@ footer p+p{margin-top:8px}
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>Инструмент из крафт-пакета, вскрываю при вас</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h2v2H9zM13 13h2v2h-2z"/></svg>Оплата Kaspi QR или наличными</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>Шымкент, мкр. Нурсат, пн-сб 10:00-20:00</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>Шымкент, мкр. Нурсат, пн‑сб 10:00‑20:00</li>
       </ul>
     </div>
 
     <div class="board" aria-labelledby="board-title">
       <div class="board-head">
         <h2 id="board-title">Свободно на неделе</h2>
-        <span class="muted" id="board-range"></span>
+        <span class="muted" id="board-range" style="white-space:nowrap"></span>
       </div>
       <div id="days">
         <div class="day"><div class="day-name">Вторник</div><div class="slots"><a class="slot" href="https://wa.me/" target="_blank" rel="noopener">14:00</a><a class="slot" href="https://wa.me/" target="_blank" rel="noopener">17:30</a></div></div>
@@ -283,7 +283,7 @@ footer p+p{margin-top:8px}
 <section class="final" aria-labelledby="final">
   <div class="wrap"><div class="text">
     <h2 id="final">Выберите окно, остальное в WhatsApp</h2>
-    <p class="muted">Шымкент, мкр. Нурсат. Пн-сб 10:00-20:00, воскресенье выходной.</p>
+    <p class="muted">Шымкент, мкр. Нурсат. Пн‑сб 10:00‑20:00, воскресенье выходной.</p>
     <div class="actions">
       <a class="btn btn-main wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>Записаться в WhatsApp</a>
     </div>
