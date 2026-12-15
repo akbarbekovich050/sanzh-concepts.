@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наполовину. Эскиз направления 1 (концепт)</title>
+<style>
+@font-face{font-family:"Montserrat Alternates";font-weight:500;font-display:swap;src:url(fonts/montserrat-alternates-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Montserrat Alternates";font-weight:500;font-display:swap;src:url(fonts/montserrat-alternates-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20BD}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20BD}
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20BD}
+:root{--bg:#2A1B15;--surf:#35241D;--surf2:#4E372B;--text:#F4E6D4;--muted:#CDB8A3;--accent:#F7A1C4;--accent-press:#EE86B1;--cup:4px 4px 24px 24px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--text);font:400 16px/1.5 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding-bottom:220px}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;height:64px}
+.name{font:500 20px/1.2 "Montserrat Alternates",sans-serif;letter-spacing:0}
+.tag{font-size:16px;line-height:1;padding:8px 12px;border-radius:var(--cup);background:var(--surf2);color:var(--text)}
+.hero{display:grid;grid-template-columns:112px 1fr;gap:20px;padding:8px 20px 0;align-items:end}
+.cupwrap{text-align:center}
+.cupwrap svg{display:block;width:112px;height:auto}
+.cupwrap a{display:inline-block;margin-top:4px;color:var(--muted);text-decoration-style:dotted;text-underline-offset:4px;font-size:16px}
+h1{font:500 36px/1.1 "Montserrat Alternates",sans-serif;letter-spacing:0;margin-bottom:12px}
+.lead{color:var(--muted);font-size:16px;max-width:24ch}
+.builder{padding:20px 20px 0;display:grid;gap:12px}
+.row .lbl{display:block;color:var(--muted);margin-bottom:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{font:500 16px/1.2 Nunito,sans-serif;color:var(--muted);background:var(--surf);border:0;border-radius:var(--cup);min-height:48px;padding:8px 6px;cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+.seg button[aria-pressed=true]{background:var(--surf2);color:var(--text);box-shadow:inset 0 -3px 0 var(--text)}
+.seg button:active{transform:scale(.98)}
+.dock{box-shadow:0 -1px 0 #4E372B;position:fixed;left:0;right:0;bottom:0;background:var(--surf);padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.price{font:500 28px/1 "Montserrat Alternates",sans-serif;white-space:nowrap}
+.what{color:var(--muted);text-align:right}
+.via{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.via span{color:var(--muted)}
+.via button{font:500 16px/1 Nunito,sans-serif;min-height:44px;border-radius:var(--cup);border:0;background:var(--bg);color:var(--muted);cursor:pointer}
+.via button[aria-pressed=true]{background:var(--surf2);color:var(--text);box-shadow:inset 0 -3px 0 var(--text)}
+.go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:var(--cup);background:var(--accent);color:var(--bg);font:500 18px/1 Nunito,sans-serif;text-decoration:none}
+.go:active{background:var(--accent-press);transform:scale(.98)}
+.note{margin-top:8px;color:var(--muted);font-size:16px;text-align:center}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.layer{transform-box:fill-box;transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="name">Наполовину</span>
+  <span class="tag">Концепт</span>
+</header>
+
+<main>
+<section class="hero">
+  <div class="cupwrap">
+    <svg viewBox="0 0 132 220" role="img" aria-label="Стакан в разрезе: эспрессо, сироп, молоко и пенка">
+      <defs><clipPath id="glass"><path d="M14 20h104l-12 188a8 8 0 0 1-8 7H34a8 8 0 0 1-8-7z"/></clipPath></defs>
+      <g clip-path="url(#glass)">
+        <rect x="0" y="0" width="132" height="220" fill="#3A2820"/>
+        <rect class="layer" id="l-esp" x="0" y="168" width="132" height="52" fill="#6B3E27"/>
+        <rect class="layer" id="l-syr" x="0" y="150" width="132" height="18" fill="#A8693E"/>
+        <rect class="layer" id="l-milk" x="0" y="74" width="132" height="76" fill="#E9D5BC"/>
+        <rect class="layer" id="l-foam" x="0" y="44" width="132" height="30" fill="#FBF3E8"/>
+      </g>
+      <path d="M14 20h104l-12 188a8 8 0 0 1-8 7H34a8 8 0 0 1-8-7z" fill="none" stroke="#F4E6D4" stroke-width="2"/>
+      <rect x="8" y="10" width="116" height="12" rx="4" fill="#F4E6D4"/>
+    </svg>
+    <a href="#menu" aria-label="Капучино, сменить напиток">капучино</a>
+  </div>
+  <div>
+    <h1>Собери свой стакан</h1>
+    <p class="lead">Размер, молоко, сироп.<br>Цена сразу в&nbsp;рублях.</p>
+  </div>
+</section>
+
+<section class="builder" aria-label="Конструктор напитка">
+  <div class="row"><span class="lbl" id="r1">Размер</span>
+    <div class="seg" role="group" aria-labelledby="r1" data-k="size">
+      <button aria-pressed="false" data-v="0">0,25&nbsp;л</button>
+      <button aria-pressed="true" data-v="1">0,35&nbsp;л</button>
+      <button aria-pressed="false" data-v="2">0,45&nbsp;л</button>
+    </div></div>
+  <div class="row"><span class="lbl" id="r2">Молоко</span>
+    <div class="seg" role="group" aria-labelledby="r2" data-k="milk">
+      <button aria-pressed="false" data-v="0">Обычное</button>
+      <button aria-pressed="true" data-v="1">Овсяное</button>
+      <button aria-pressed="false" data-v="2">Без молока</button>
+    </div></div>
+  <div class="row"><span class="lbl" id="r3">Сироп</span>
+    <div class="seg" role="group" aria-labelledby="r3" data-k="syr">
+      <button aria-pressed="false" data-v="0">Без сиропа</button>
+      <button aria-pressed="true" data-v="1">Карамель</button>
+      <button aria-pressed="false" data-v="2">Орех</button>
+    </div></div>
+</section>
+</main>
+
+<aside class="dock" aria-label="Ваш заказ">
+  <div class="sum"><span class="price" id="price">360&nbsp;₽</span><span class="what" id="what">0,35&nbsp;л, овсяное, карамель</span></div>
+  <div class="via" role="group" aria-label="Куда отправить заказ"><span>Куда:</span>
+    <button aria-pressed="true" data-ch="tg">Telegram</button>
+    <button aria-pressed="false" data-ch="wa">WhatsApp</button>
+  </div>
+  <a class="go" id="go" href="#" target="_blank" rel="noopener noreferrer">Заберу через 10 минут</a>
+  <p class="note">Пример: откроется пустой чат. СБП на&nbsp;месте</p>
+</aside>
+
+<script>
+const st={size:1,milk:1,syr:1,ch:'tg'};
+const SZ=['0,25 л','0,35 л','0,45 л'],SP=[210,250,290],MK=['обычное','овсяное','без молока'],MP=[0,60,0],SY=['без сиропа','карамель','орех'],YP=[0,50,50];
+function upd(){
+  const p=SP[st.size]+MP[st.milk]+YP[st.syr];
+  document.getElementById('price').textContent=p+' ₽';
+  document.getElementById('what').textContent=SZ[st.size].replace(' ',' ')+', '+MK[st.milk]+', '+SY[st.syr];
+  const fill=[.8,.9,1][st.size];
+  document.getElementById('l-milk').style.transform='scaleY('+(st.milk===2?0:fill)+')';
+  document.getElementById('l-foam').style.transform=st.milk===2?'scaleY(0)':'translateY('+(76*(1-fill))+'px)';
+  document.getElementById('l-syr').style.transform='scaleY('+(st.syr?1:0)+')';
+  const dn=st.milk===2?'Американо':'Капучино';document.querySelector('.cupwrap a').textContent=dn.toLowerCase();
+  const t='Здравствуйте. '+dn+' '+SZ[st.size]+', '+MK[st.milk]+', '+SY[st.syr]+'. Цена '+p+' ₽. Заберу через 10 минут';
+  document.getElementById('go').href=st.ch==='tg'?'https://t.me/share/url?url=%20&text='+encodeURIComponent(t):'https://wa.me/?text='+encodeURIComponent(t);
+}
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[g.dataset.k]=+b.dataset.v;upd()}));
+document.querySelector('.via').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.via button').forEach(x=>x.setAttribute('aria-pressed',x===b));st.ch=b.dataset.ch;upd()});
+upd();
+</script>
+</body>
+</html>

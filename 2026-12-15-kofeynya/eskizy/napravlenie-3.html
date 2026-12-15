@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Долгота. Эскиз направления 3 (концепт)</title>
+<style>
+@font-face{font-family:"Fira Sans Condensed";font-weight:500;font-display:swap;src:url(fonts/fira-sans-condensed-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Fira Sans Condensed";font-weight:500;font-display:swap;src:url(fonts/fira-sans-condensed-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20BD}
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(fonts/fira-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Fira Sans";font-weight:400;font-display:swap;src:url(fonts/fira-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20BD}
+@font-face{font-family:"Fira Sans";font-weight:500;font-display:swap;src:url(fonts/fira-sans-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Fira Sans";font-weight:500;font-display:swap;src:url(fonts/fira-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+20BD}
+:root{--bg:#DCE7F2;--field:#EAF1F8;--text:#14202E;--muted:#3F4F61;--line:#A9BCCF;--accent:#6B3B22;--accent-press:#57301B;--cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--text);font:400 16px/1.5 "Fira Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;height:60px}
+.name{font:500 22px/1 "Fira Sans Condensed",sans-serif}
+.tag{font-size:16px;line-height:1;padding:8px 14px;background:var(--text);color:var(--bg);clip-path:var(--cut)}
+.intro{padding:8px 16px 16px}
+h1{font:500 32px/1.1 "Fira Sans Condensed",sans-serif;letter-spacing:0;margin-bottom:8px}
+.intro p{color:var(--muted)}
+.map{margin:0 16px;position:relative}
+.map svg{display:block;width:100%;height:auto;cursor:crosshair}
+.dot{fill:var(--text)}
+.lab{font:400 16px "Fira Sans",sans-serif;fill:var(--text)}
+.ax{font:400 16px "Fira Sans",sans-serif;fill:var(--muted)}
+#mk{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.card{margin:12px 16px 24px;background:#fff;clip-path:var(--cut);padding:16px;display:grid;grid-template-columns:56px 1fr auto;gap:4px 12px;align-items:center}
+.ph{width:56px;height:56px;border-radius:50%;background:repeating-linear-gradient(45deg,#C9D7E5 0 6px,#DCE7F2 6px 12px);grid-row:span 2}
+.card h2{font:500 20px/1.2 "Fira Sans Condensed",sans-serif}
+.card .d{color:var(--muted);grid-column:2/4}
+.card .pr{font:500 20px/1.2 "Fira Sans Condensed",sans-serif;white-space:nowrap}
+.go{grid-column:1/-1;margin-top:12px;display:flex;align-items:center;justify-content:center;min-height:56px;background:var(--accent);color:#fff;text-decoration:none;font:500 18px/1 "Fira Sans",sans-serif;clip-path:var(--cut);border:0;width:100%;cursor:pointer}
+.go:active{background:var(--accent-press);transform:scale(.98)}
+.ch{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch[hidden]{display:none}
+.ch a{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--field);color:var(--text);text-decoration:none;font-weight:500;clip-path:var(--cut)}
+.hint{grid-column:1/-1;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="name">Долгота</span>
+  <span class="tag">Концепт</span>
+</header>
+<main>
+<section class="intro">
+  <h1>Найдите свой вкус на&nbsp;карте</h1>
+  <p>Нажмите на поле: подскажем напиток и&nbsp;цену</p>
+</section>
+
+<div class="map">
+  <svg id="field" viewBox="0 0 358 300" role="img" aria-label="Карта вкуса: вверх крепче, вниз мягче, вправо больше молока. Выбран флэт уайт">
+    <defs><clipPath id="cut"><path d="M12 0H358V288L346 300H0V12z"/></clipPath></defs>
+    <g clip-path="url(#cut)">
+      <rect width="358" height="300" fill="#EAF1F8"/>
+      <path d="M-20 -20C120 -10 200 40 230 120S150 260 -20 250z" fill="#E1D3C8"/>
+      <path d="M-20 -20C80 -10 140 30 150 90S90 170 -20 160z" fill="#CDB3A1"/>
+      <path d="M-20 -20C40 -10 80 10 84 50S50 90 -20 86z" fill="#B48E76"/>
+      <line x1="179" y1="0" x2="179" y2="300" stroke="#C3D2E1" stroke-width="1"/>
+      <line x1="0" y1="150" x2="358" y2="150" stroke="#C3D2E1" stroke-width="1"/>
+    </g>
+    <text class="ax" x="179" y="22" text-anchor="middle">крепче</text>
+    <text class="ax" x="179" y="290" text-anchor="middle">мягче</text>
+    <text class="ax" x="346" y="142" text-anchor="end">молочнее</text>
+    <circle class="dot" cx="38" cy="58" r="4"/><text class="lab" x="48" y="54">эспрессо</text>
+    <circle class="dot" cx="56" cy="206" r="4"/><text class="lab" x="66" y="211">фильтр</text>
+    <circle class="dot" cx="150" cy="86" r="4"/><text class="lab" x="160" y="91">кортадо</text>
+    <circle class="dot" cx="244" cy="110" r="4"/><text class="lab" x="262" y="106">флэт уайт</text>
+    <circle class="dot" cx="236" cy="190" r="4"/><text class="lab" x="246" y="195">капучино</text>
+    <circle class="dot" cx="300" cy="246" r="4"/><text class="lab" x="250" y="272" text-anchor="start">латте</text>
+    <g id="mk" style="transform:translate(244px,110px)">
+      <line x1="-244" y1="0" x2="-10" y2="0" stroke="#6B3B22" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <line x1="0" y1="-110" x2="0" y2="-10" stroke="#6B3B22" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle r="10" fill="none" stroke="#6B3B22" stroke-width="3"/>
+    </g>
+  </svg>
+</div>
+
+<section class="card" aria-live="polite">
+  <div class="ph" role="img" aria-label="Место для фото напитка сверху"></div>
+  <h2 id="nm">Флэт уайт, 0,25&nbsp;л</h2><span class="pr" id="pr">240&nbsp;₽</span>
+  <p class="d" id="ds">Плотный, кофе ярче молока</p>
+  <button class="go" id="go" type="button" aria-expanded="false" aria-controls="ch">Заберу через 10 минут</button>
+  <div class="ch" id="ch" hidden><a id="tg" href="#" target="_blank" rel="noopener noreferrer">Telegram</a><a id="wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+  <p class="hint">Потом выберете Telegram или WhatsApp. Это пример, чат пустой. Оплата по&nbsp;СБП&nbsp;на&nbsp;месте</p>
+</section>
+</main>
+<script>
+const DR=[['эспрессо',38,58,'Эспрессо, 30 мл',150,'Коротко и густо, без молока'],['фильтр',56,206,'Фильтр, 0,3 л',190,'Лёгкий, чайный, без молока'],['кортадо',150,86,'Кортадо, 0,15 л',190,'Пополам кофе и молоко'],['флэт уайт',244,110,'Флэт уайт, 0,25 л',240,'Плотный, кофе ярче молока'],['капучино',236,190,'Капучино, 0,35 л',250,'Мягкий, с высокой пенкой'],['латте',300,246,'Латте, 0,45 л',270,'Много молока, кофе на фоне']];
+const f=document.getElementById('field'),mk=document.getElementById('mk');
+function pick(d){mk.style.transform='translate('+d[1]+'px,'+d[2]+'px)';
+ document.getElementById('nm').textContent=d[3].replace(' л','\u00a0л');document.getElementById('pr').textContent=d[4]+'\u00a0₽';document.getElementById('ds').textContent=d[5];
+ const t='Здравствуйте. '+d[3]+', '+d[4]+' ₽. Заберу через 10 минут';
+ document.getElementById('tg').href='https://t.me/share/url?url=%20&text='+encodeURIComponent(t);document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(t);
+ f.setAttribute('aria-label','Карта вкуса: вверх крепче, вниз мягче, вправо больше молока. Выбран '+d[0]);}
+f.addEventListener('click',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)*358/r.width,y=(e.clientY-r.top)*300/r.height;
+ let b=DR[0],m=1e9;DR.forEach(d=>{const q=(d[1]-x)**2+(d[2]-y)**2;if(q<m){m=q;b=d}});pick(b)});
+document.getElementById('go').addEventListener('click',e=>{const c=document.getElementById('ch');c.hidden=!c.hidden;e.currentTarget.setAttribute('aria-expanded',!c.hidden)});
+pick(DR[3]);
+</script>
+</body>
+</html>
